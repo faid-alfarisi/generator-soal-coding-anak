@@ -1,0 +1,123 @@
+/* ===== Halaman & panel pengaturan ===== */
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body { margin: 0; font-family: 'Andika', system-ui, sans-serif; background: #e7e4dc; color: #222 }
+.app { display: grid; grid-template-columns: 330px 1fr; min-height: 100vh }
+
+aside { position: sticky; top: 0; height: 100vh; overflow: auto; background: #fff; padding: 18px 18px 30px; border-right: 1px solid #d8d4ca; font: 15px/1.4 system-ui, sans-serif }
+aside h2 { font: 700 20px 'Fredoka', system-ui; margin: 0 0 4px }
+aside p.sub { margin: 0 0 14px; color: #666; font-size: 13px }
+aside label { display: block; margin: 10px 0 4px; font-weight: 600; font-size: 13px; color: #444 }
+aside select, aside input[type=number], aside input[type=text], aside textarea { width: 100%; font: 15px system-ui; padding: 8px 10px; border: 1px solid #c9c4b8; border-radius: 8px; background: #fff }
+aside textarea { min-height: 64px; resize: vertical }
+aside .ck { display: flex; gap: 8px; align-items: center; font-weight: 500; margin: 10px 0 }
+aside .ck input { width: 18px; height: 18px }
+aside .ck label { margin: 0 }
+aside .row2 { display: flex; gap: 8px }
+aside .row2 > div { flex: 1 }
+aside button { font: 600 15px system-ui; padding: 10px 14px; border-radius: 10px; border: 0; cursor: pointer; width: 100% }
+.b1 { background: #2f6fd6; color: #fff; margin-top: 14px }
+.b2 { background: #efece4; color: #222; margin-top: 8px }
+aside hr { border: 0; border-top: 1px solid #eee; margin: 14px 0 }
+.hint { font-size: 12px; color: #777; margin-top: 4px }
+
+main { padding: 24px; display: flex; flex-direction: column; align-items: center; gap: 24px; overflow-x: auto }
+.pesan { max-width: 560px; background: #fff; border-radius: 12px; padding: 20px 24px; font: 15px/1.5 system-ui }
+.pesan code { background: #f1efe9; padding: 1px 5px; border-radius: 4px }
+
+/* ===== Kertas A4 ===== */
+.page { width: 210mm; height: 297mm; flex: none; background: #fff; box-shadow: 0 2px 14px #0002; padding: 8mm; display: flex; overflow: hidden; position: relative }
+.page.framed { background: var(--acc) }
+.card { flex: 1; background: #fff; border-radius: 6mm; padding: 9mm 11mm 8mm; display: flex; flex-direction: column; min-height: 0; min-width: 0 }
+.page:not(.framed) .card { padding: 5mm 7mm }
+.hdr { display: flex; gap: 8mm; font-size: 13pt }
+.hdr > div { flex: 1.6; display: flex; gap: 2mm; align-items: flex-end }
+.hdr .k { flex: 1 }
+.hdr i { flex: 1; border-bottom: 1.3px solid #333; height: 1em }
+h1 { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 30pt; text-align: center; margin: 6mm 0 1.5mm; line-height: 1.05 }
+.ins { text-align: center; font-size: 13pt; margin: 0 6mm 5mm; line-height: 1.3 }
+.kb { position: absolute; top: 2.5mm; right: 12mm; background: #d6262f; color: #fff; font: 700 10pt system-ui; padding: 1.2mm 3mm; border-radius: 2mm }
+.ans { color: #d6262f }
+.body { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-evenly }
+
+/* ===== Komponen bersama ===== */
+.legend { display: flex; justify-content: center; flex-wrap: wrap; gap: 3mm 4.5mm; margin-bottom: 5mm }
+.lg { display: flex; flex-direction: column; align-items: center; gap: 1mm; font-size: 17pt; line-height: 1 }
+.sw { display: inline-block; width: var(--s); height: var(--s); background: var(--c); border-radius: .8mm; flex: none }
+.sw.ci { border-radius: 50%; border: .4mm solid #0004 }
+.sw.pa { border-radius: 50%; background: radial-gradient(circle at 34% 30%, #fffc 0 14%, transparent 15%), color-mix(in srgb, var(--c) 50%, #fff); border: .9mm solid color-mix(in srgb, var(--c) 70%, #555) }
+.nb { width: 11mm; height: 11mm; display: grid; place-items: center; font: 700 14pt system-ui; border-radius: 1mm }
+.em { font-family: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif; line-height: 1 }
+img.gb { display: block; object-fit: contain }
+
+/* ===== Jodohkan (garis penghubung) ===== */
+.match { flex: 1; display: grid; grid-template-columns: auto minmax(25mm, 1fr) auto; align-items: center }
+.ml { grid-column: 1; display: flex; align-items: center }
+.mr { grid-column: 3; display: flex; align-items: center }
+.ms { grid-column: 2; width: 100%; height: 100%; align-self: stretch }
+.ms line { stroke: #d6262f; stroke-width: 2.4; vector-effect: non-scaling-stroke; stroke-linecap: round }
+.bx { border: 1.4px solid #222; padding: 2.4mm; display: flex; gap: 2.4mm; background: #fff }
+.wd { min-width: 46mm; justify-content: center; font-size: 24pt; padding: .5mm 4mm; line-height: 1.3 }
+.dot { width: 3mm; height: 3mm; border-radius: 50%; background: #111; flex: none; margin: 0 -1.5mm; position: relative; z-index: 1 }
+.ng { display: grid; border: 1.4px solid #222 }
+.ng > div { display: grid; place-items: center; border: .7px solid #222; font-size: 17pt }
+
+/* ===== Tulis kata ===== */
+.tr { display: flex; align-items: center; gap: 4mm }
+.sws { display: flex; gap: 3mm }
+.eq { font-size: 30pt; font-weight: 700; margin-left: auto }
+.ab { width: 58mm; height: 17mm; border: 2px solid #222; display: grid; place-items: center; font-size: 28pt; line-height: 1 }
+.ab.garis { border: 0; border-bottom: 2px solid #444 }
+
+/* ===== Persegi (urutan) ===== */
+.pg { flex: 1; display: grid; gap: 7mm; align-content: space-evenly; justify-content: center }
+.pb { border: 2px solid #222; border-radius: 3mm; aspect-ratio: 1 }
+.pb svg, .tb svg { width: 100%; height: 100%; display: block }
+
+/* ===== Berhitung bergambar ===== */
+.ft { border-collapse: collapse; margin: 0 auto 4mm }
+.ft td { border: 1.4px solid #222; width: 18.5mm; text-align: center; padding: 1.5mm 0; font-size: 15pt }
+.ft td > * { margin: 0 auto }
+.bg2 { flex: 1; display: grid; grid-template-columns: 1fr 1fr; align-content: space-evenly; row-gap: 3mm }
+.bq { display: flex; flex-direction: column; align-items: center; gap: 3mm }
+.wadah { position: relative; display: flex; justify-content: center; align-items: flex-end; gap: 1mm; padding: 0 10mm }
+.wadah > * { position: relative }
+.wadah.piring::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 42%; border-radius: 50%; background: #f6f6f6; border: 1mm solid #cfcfcf; box-shadow: inset 0 0 0 1.6mm #fff, inset 0 0 0 2mm #ddd }
+.wadah.piring > * { margin-bottom: 7% }
+.wadah.kartu { align-items: center; padding: 2.5mm 6mm; border: 1.2mm dashed #c9c4b8; border-radius: 5mm; background: #faf8f3; gap: 3mm }
+.eqn { display: flex; align-items: center; gap: 1.5mm; font: 700 17pt system-ui }
+.eqn b { width: 13mm; height: 13mm; border: 1.5px solid #222; display: grid; place-items: center; font-weight: 700 }
+.cp .bq { gap: 1.5mm }
+.cp .eqn b { width: 11mm; height: 11mm }
+.cp .eqn { font-size: 15pt }
+
+/* ===== Arah ===== */
+.ar { display: flex; justify-content: space-between; gap: 6mm }
+.cells { display: flex; border: 1.4px solid #222 }
+.cl { width: var(--cs); height: var(--cs); border-right: 1.4px solid #222; display: grid; place-items: center }
+.cl:last-child { border-right: 0 }
+.cl svg { width: 80%; height: 80% }
+.ac { width: 13mm; height: 13mm; border-radius: 50%; border: .5mm solid #333; display: grid; place-items: center }
+.ac svg { width: 80%; height: 80% }
+
+/* ===== Titik & garis ===== */
+.tg { flex: 1; display: grid; grid-template-columns: 1fr 1fr; column-gap: 16mm; align-content: space-evenly }
+.tp { display: flex; gap: 5mm; justify-content: center }
+.tb { width: var(--b); height: var(--b); border: 2px solid #222; border-radius: 1.5mm }
+
+/* ===== Menggambar garis ===== */
+.gg { flex: 1; display: grid; align-content: space-evenly; justify-content: space-evenly; gap: 6mm 9mm }
+.ls { display: block; overflow: visible }
+
+@media (max-width: 900px) {
+  .app { grid-template-columns: 1fr }
+  aside { position: static; height: auto }
+  main { align-items: flex-start }
+}
+@media print {
+  aside { display: none }
+  .app { display: block }
+  main { padding: 0; gap: 0; display: block }
+  .page { box-shadow: none; break-after: page; margin: 0 }
+  body { background: #fff }
+}

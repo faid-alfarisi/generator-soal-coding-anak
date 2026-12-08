@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Generator Lembar Kerja Coding</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="app">
+  <aside>
+    <h2>Generator Lembar Kerja</h2>
+    <p class="sub">Coding warna, huruf, arah, garis &amp; berhitung. Soal diacak setiap kali dibuat.</p>
+
+    <label for="type">Jenis lembar kerja</label>
+    <select id="type"></select>
+    <div id="opts"></div>
+    <hr>
+
+    <div class="row2">
+      <div><label for="pages">Jumlah halaman</label><input id="pages" type="number" min="1" max="30" value="1"></div>
+      <div><label for="seed">Kode acak</label><input id="seed" type="number" value="1"></div>
+    </div>
+    <p class="hint">Catat kode acak kalau ingin membuat soal yang sama persis lagi.</p>
+    <button class="b2" id="dice">Buat soal baru</button>
+
+    <label for="title">Judul (kosongkan untuk judul bawaan)</label>
+    <input id="title" type="text" placeholder="mis. Coding Warna Kelas 1">
+    <div class="ck"><input type="checkbox" id="key" checked><label for="key">Sertakan halaman kunci jawaban</label></div>
+    <div class="ck"><input type="checkbox" id="frame" checked><label for="frame">Bingkai berwarna</label></div>
+
+    <button class="b1" id="print">Cetak / Simpan PDF</button>
+    <p class="hint">Saat mencetak: kertas A4, margin "None", centang "Background graphics".
+      Pilih "Save as PDF" untuk menyimpan.</p>
+  </aside>
+  <main id="out"><div class="pesan">Memuat data soal…</div></main>
+</div>
+
+<!-- Fungsi bantu, data, satu file per jenis lembar kerja, lalu aplikasi.
+     Semua lewat <script src>, jadi bisa dibuka langsung tanpa webserver. -->
+<script src="assets/js/util.js"></script>
+<script src="assets/data/kata.js"></script>
+<script src="assets/data/gambar.js"></script>
+<script src="assets/js/jenis/jodoh.js"></script>
+<script src="assets/js/jenis/tulis.js"></script>
+<script src="assets/js/jenis/kode.js"></script>
+<script src="assets/js/jenis/persegi.js"></script>
+<script src="assets/js/jenis/hitung.js"></script>
+<script src="assets/js/jenis/arah.js"></script>
+<script src="assets/js/jenis/titik.js"></script>
+<script src="assets/js/jenis/garis.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
